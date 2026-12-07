@@ -2,9 +2,19 @@ import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
 
 import 'repositories/users_repository.dart';
+import 'repositories/employees_repository.dart';
+import 'repositories/departments_repository.dart';
+
 import 'services/users_service.dart';
+import 'services/employees_service.dart';
+import 'services/departments_service.dart';
+
+
 import 'routes/health_routes.dart';
 import 'routes/user_routes.dart';
+import 'routes/employee_routes.dart';
+import 'routes/department_routes.dart';
+
 import 'utils/json_response.dart';
 
 Handler createHandler() {
@@ -23,12 +33,21 @@ Handler createHandler() {
   );
 
   // Inicializar las dependencias.
-  final repository = UsersRepository();
-  final service = UsersService(repository);
+  final usersRepository = UsersRepository();
+  final usersService = UsersService(usersRepository);
+
+  final departmentsRepository = DepartmentsRepository();
+  final departmentsService = DepartmentsService(departmentsRepository);
+
+  final employeesRepository = EmployeesRepository();
+  final employeesService = EmployeesService(employeesRepository, departmentsService);
 
   // Registrar las rutas.
   registerHealthRoutes(router);
-  registerUserRoutes(router, service);
+  registerUserRoutes(router, usersService);
+  registerDepartmentRoutes(router, departmentsService);
+  registerEmployeeRoutes(router, employeesService);
+
 
   // Construir la aplicación Shelf.
   return const Pipeline()
