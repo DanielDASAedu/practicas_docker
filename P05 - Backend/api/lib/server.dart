@@ -1,5 +1,9 @@
 import 'dart:io';
 
+import 'package:backend_docker_api/repositories/departments_repository.dart';
+import 'package:backend_docker_api/repositories/employees_repository.dart';
+import 'package:backend_docker_api/services/departments_service.dart';
+import 'package:backend_docker_api/services/employees_service.dart';
 import 'package:shelf/shelf_io.dart' as shelf_io;
 
 import 'application.dart';
@@ -138,9 +142,26 @@ Future<HttpServer> startServer() async {
     _runtime.postgres,
   );
 
+  final employeesRepository = EmployeesRepository(
+    _runtime.postgres,
+  );
+
+  final departmentsRepository = DepartmentsRepository(
+    _runtime.postgres,
+  );
+
   // Crear servicios.
   final usersService = UsersService(
     usersRepository,
+  );
+
+    final departmentsService = DepartmentsService(
+    departmentsRepository,
+  );
+
+  final employeesService = EmployeesService(
+    employeesRepository,
+    departmentsService,
   );
 
   // Construir el handler.

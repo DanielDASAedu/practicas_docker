@@ -27,3 +27,6 @@ docker compose -f compose.dev.yml down
 
 # Detener todos los servicios y borrarlo todo
 docker compose -f compose.dev.yml down -v --rmi all --remove-orphans
+
+# En caso de modificar el docker compose
+docker compose -f compose.dev.yml up --build

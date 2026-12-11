@@ -8,7 +8,6 @@ class UsersRepository {
 
   UsersRepository(this._database);
 
-  // Obtener todos los usuarios.
   Future<List<User>> findAll() async {
     final result = await _database.pool.execute('''
       SELECT id, name, email, created_at
@@ -40,7 +39,7 @@ class UsersRepository {
   // Crear un usuario.
   Future<User> create({required String name, required String email}) async {
     final result = await _database.pool.execute(
-      Sql.named('''
+       Sql.named('''
         INSERT INTO public.users (name, email)
         VALUES (@name, @email)
         RETURNING id, name, email, created_at
@@ -58,7 +57,7 @@ class UsersRepository {
     required String email,
   }) async {
     final result = await _database.pool.execute(
-      Sql.named('''
+       Sql.named('''
         UPDATE public.users
         SET name = @name,
             email = @email
