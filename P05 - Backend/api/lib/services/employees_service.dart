@@ -29,6 +29,20 @@ class EmployeesService {
     return _repository.create(name: cleanName, job: cleanJob, deptId: deptId);
   }
 
+  Future<Employee?> updateEmployee({
+    required int id,
+    required String name,
+    required String job,
+    required int deptId,
+  }) {
+    final cleanName = _validateName(name);
+    final cleanJob = _validateName(job);
+    _validateDeptId(deptId);
+    
+
+    return _repository.update(id: id,name: cleanName, job: cleanJob, deptId: deptId);
+  }
+
   // Validar y normalizar el nombre.
   String _validateName(String name) {
     final cleanName = name.trim();

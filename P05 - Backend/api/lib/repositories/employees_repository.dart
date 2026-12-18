@@ -11,7 +11,7 @@ class EmployeesRepository {
   // Obtener todos los usuarios.
   Future<List<Employee>> findAll() async {
     final result = await _database.pool.execute('''
-      SELECT id, name, job dept_id
+      SELECT id, name, job, dept_id
       FROM public.employees
       ORDER BY id
       ''');
@@ -21,7 +21,7 @@ class EmployeesRepository {
 
   Future<Employee?> findById(int id) async {
     final result = await _database.pool.execute(
-      ('''
+      Sql.named('''
         SELECT id, name, job, dept_id
         FROM public.employees
         WHERE id = @id
@@ -42,7 +42,7 @@ class EmployeesRepository {
     required int deptId,
   }) async {
     final result = await _database.pool.execute(
-      ('''
+      Sql.named('''
         INSERT INTO public.employees (name, job, dept_id)
         VALUES (@name, @job,@deptId)
         RETURNING id, name, job, dept_id
@@ -68,7 +68,7 @@ class EmployeesRepository {
         WHERE id = @id
         RETURNING id, name, job, dept_id
         '''),
-      parameters: {'id': id, 'name': name, 'job': job, 'dept_id': deptId},
+      parameters: {'id': id, 'name': name, 'job': job, 'deptId': deptId},
     );
 
     if (result.isEmpty) {

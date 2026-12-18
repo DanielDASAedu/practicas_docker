@@ -15,7 +15,8 @@ class Employee {
     return {
       'id': id,
       'name': name,
-      'deptId': deptId,
+      'job': job,
+      'dept_id': deptId,
     };
   }
 

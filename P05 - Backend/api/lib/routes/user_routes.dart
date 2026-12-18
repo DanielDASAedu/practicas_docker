@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 
 
+import 'package:backend_docker_api/utils/json_body_result.dart';
 import 'package:postgres/postgres.dart';
 import 'package:shelf/shelf.dart';
 import 'package:shelf_router/shelf_router.dart';
@@ -90,7 +91,7 @@ void registerUserRoutes(
   // ---------------------------------
 
   router.post('/api/users', (Request request) async {
-    final parsed = await _readJsonBody(request);
+    final parsed = await readJsonBody(request);
 
     if (parsed.errorResponse != null) {
       return parsed.errorResponse!;

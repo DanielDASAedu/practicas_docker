@@ -166,7 +166,9 @@ Future<HttpServer> startServer() async {
 
   // Construir el handler.
   final handler = createHandler(
-    usersService: usersService
+    usersService: usersService,
+    departmentsService: departmentsService,
+    employeesService: employeesService
   );
 
   // Iniciar servidor HTTP.
